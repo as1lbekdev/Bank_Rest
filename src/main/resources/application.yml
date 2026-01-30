@@ -1,8 +1,76 @@
 #
 # application.yml — главный конфигурационный файл Spring Boot.
 
-Что нужно сделать:
-  - Указать настройки подключения к базе данных.
-  - Указать порт приложения.
-  - Настроить параметры безопасности и JWT.
-  - Включить Swagger UI.
+    spring:
+      application:
+        name: bank-cards-management
+
+      datasource:
+        url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:bankrest}
+        username: ${DB_USERNAME:postgres}
+        password: ${DB_PASSWORD:20052208}
+        driver-class-name: org.postgresql.Driver
+        hikari:
+          maximum-pool-size: 10
+          minimum-idle: 5
+          connection-timeout: 20000
+
+      jpa:
+        hibernate:
+          ddl-auto: update
+        show-sql: true
+        properties:
+          hibernate:
+            dialect: org.hibernate.dialect.PostgreSQLDialect
+            format_sql: true
+            use_sql_comments: true
+        open-in-view: false
+
+      liquibase:
+        change-log: classpath:db/changelog/db.changelog-master.xml
+        enabled: true
+
+      security:
+        user:
+          name: admin
+          password: admin
+
+    server:
+      port: ${SERVER_PORT:8080}
+      error:
+        include-message: always
+        include-binding-errors: always
+
+    # JWT Configuration
+    jwt:
+      secret: "myVeryStrongAndSecretKeyForBankCardsProject2026"
+      expiration: 86400000 # 24 hours in milliseconds
+      refresh-expiration: 604800000 # 7 days in milliseconds
+
+    # Encryption key for card numbers
+    encryption:
+      key: ${ENCRYPTION_KEY:MySuperSecretEncryptionKey123!}
+
+    # Swagger Configuration
+    springdoc:
+      api-docs:
+        path: /api-docs
+      swagger-ui:
+        path: /swagger-ui.html
+        operations-sorter: method
+        tags-sorter: alpha
+        display-request-duration: true
+      show-actuator: false
+
+    # Logging
+    logging:
+      level:
+        root: INFO
+        com.example.bankcards: DEBUG
+        org.springframework.security: DEBUG
+        org.hibernate.SQL: DEBUG
+      pattern:
+        console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+        file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+      file:
+        name: logs/application.log

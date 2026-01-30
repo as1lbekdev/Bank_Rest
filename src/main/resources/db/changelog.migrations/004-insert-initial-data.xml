@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="004-insert-initial-data" author="system">
+
+        <!-- Insert Admin User: username=admin, password=admin123 -->
+        <insert tableName="users">
+            <column name="username" value="admin"/>
+            <column name="email" value="admin@bankcards.com"/>
+            <column name="password" value="$2a$10$xr3CqVw5z/7qkLPzQlXqNezfnZJJqKTQB1xLYr0CxBPKKBUQp/gDG"/>
+            <column name="first_name" value="Admin"/>
+            <column name="last_name" value="User"/>
+            <column name="phone_number" value="+998901234567"/>
+            <column name="is_enabled" valueBoolean="true"/>
+        </insert>
+
+        <!-- Insert Test User: username=user, password=user123 -->
+        <insert tableName="users">
+            <column name="username" value="user"/>
+            <column name="email" value="user@bankcards.com"/>
+            <column name="password" value="$2a$10$vNB8xKpLs4JkP2JvPWOQEe.VWDcjDPXz6Y8I9vFV6XH8YxN9xsw7G"/>
+            <column name="first_name" value="Test"/>
+            <column name="last_name" value="User"/>
+            <column name="phone_number" value="+998901234568"/>
+            <column name="is_enabled" valueBoolean="true"/>
+        </insert>
+
+        <!-- Assign ADMIN role to admin user -->
+        <insert tableName="user_roles">
+            <column name="user_id" valueNumeric="1"/>
+            <column name="role" value="ADMIN"/>
+        </insert>
+
+        <!-- Assign USER role to test user -->
+        <insert tableName="user_roles">
+            <column name="user_id" valueNumeric="2"/>
+            <column name="role" value="USER"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>
